@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAURENT TOSSY CREATIVE HUB</title>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    color:white;
+    background:linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover fixed;
+}
+
+/* HERO */
+.hero {
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero h1 {font-size:50px; color:#facc15;}
+
+.btn {
+    background:red;
+    padding:12px 25px;
+    border-radius:30px;
+    color:white;
+    text-decoration:none;
+    display:inline-block;
+    margin-top:10px;
+}
+
+nav {
+    background:black;
+    padding:15px;
+    text-align:center;
+}
+
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+}
+
+section {
+    padding:60px 20px;
+    text-align:center;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card {
+    background:rgba(0,0,0,0.7);
+    padding:20px;
+    border-radius:15px;
+}
+
+.profile img {
+    width:200px;
+    border-radius:50%;
+}
+
+/* PAYMENT BOX */
+.payment {
+    background:#facc15;
+    color:black;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+/* CONTACT */
+.contact {
+    background:#111;
+}
+
+/* LOGIN */
+input {
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+/* WHATSAPP */
+.whatsapp {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:green;
+    padding:15px;
+    border-radius:50%;
+    text-decoration:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>LAURENT TOSSY CREATIVE HUB</h1>
+        <p>Ubunifu • Uongozi • Mafanikio</p>
+        <a href="https://wa.me/255789415564" class="btn">WhatsApp</a>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+<a href="#about">About</a>
+<a href="#courses">Kozi</a>
+<a href="#shop">Vitabu</a>
+<a href="#payment">Lipa</a>
+<a href="#login">Login</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="profile">
+    <h2>Kuhusu Mimi</h2>
+    <img src="laurent.jpg">
+    <p>
+        Mimi ni mwandishi wa vitabu zaidi ya 52, nikifundisha uongozi, mahusiano,
+        na maendeleo binafsi. Lengo langu ni kubadilisha maisha ya watu kupitia elimu.
+    </p>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+<h2>Kozi Zangu</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Uandishi wa Vitabu</h3>
+<p>50,000 TZS</p>
+<a href="#payment" class="btn">Lipia</a>
+</div>
+
+<div class="card">
+<h3>Uongozi</h3>
+<p>40,000 TZS</p>
+<a href="#payment" class="btn">Lipia</a>
+</div>
+
+<div class="card">
+<h3>Mahusiano</h3>
+<p>30,000 TZS</p>
+<a href="#payment" class="btn">Lipia</a>
+</div>
+
+</div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+<h2>Vitabu Vyangu</h2>
+<div class="grid">
+<div class="card">THE ART OF LOVE</div>
+<div class="card">KABLA YA NDOA</div>
+<div class="card">HATUA 4 KWA MTUMISHI</div>
+<div class="card">THE POWER OF NOW</div>
+<div class="card">NGUVU YA KIONGOZI</div>
+<div class="card">LANGUAGE OF DREAM</div>
+</div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+<h2>Lipia Kozi/Vitabu</h2>
+
+<div class="payment">
+<p><strong>M-PESA:</strong> 36110650</p>
+<p>Jina: NAOMY GODFREY SILAYO</p>
+
+<p><strong>AIRTEL LIPA:</strong> 650662639</p>
+<p>Jina: NAOMY GODFREY SILAYO</p>
+
+<p><strong>AIRTEL MONEY:</strong> 0662925019</p>
+<p>Jina: LAURENT TOSSY</p>
+
+<p>Baada ya kulipa, tuma uthibitisho WhatsApp 👇</p>
+
+<a href="https://wa.me/255789415564" class="btn">Tuma Uthibitisho</a>
+</div>
+
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<h2>Student Login</h2>
+
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="register()" class="btn">Register</button>
+<button onclick="login()" class="btn">Login</button>
+
+</section>
+
+<section id="dashboard" style="display:none;">
+<h2>Dashboard</h2>
+<p>Karibu kwenye kozi zako 🎓</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+<h2>Mawasiliano</h2>
+<p>WhatsApp: 0789415564</p>
+<p>Simu: 0662925019</p>
+<p>Social Media: LAURENT TOSSY</p>
+</section>
+
+<!-- FIREBASE SCRIPT -->
+<script>
+const firebaseConfig = {
+  apiKey: "WEKA_YAKO",
+  authDomain: "WEKA_YAKO",
+  projectId: "WEKA_YAKO"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function register(){
+    auth.createUserWithEmailAndPassword(
+        email.value, password.value
+    ).then(()=> alert("Registered"));
+}
+
+function login(){
+    auth.signInWithEmailAndPassword(
+        email.value, password.value
+    ).then(()=>{
+        alert("Karibu!");
+        document.getElementById("dashboard").style.display="block";
+    });
+}
+</script>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/255789415564" class="whatsapp">💬</a>
+
+</body>
+</html>
